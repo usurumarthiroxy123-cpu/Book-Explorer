@@ -125,10 +125,13 @@ function Books() {
 
               <div style={{ display: "flex", gap: "5px" }}>
                 <button
-                  className="fav-btn"
-                  onClick={() => dispatch(addBook(book))}
-                >
-                   addFav
+                className="fav-btn"
+                onClick={() => {
+                  dispatch(addBook(book));
+                  alert("Book added to favorites!");
+                  }}
+                  >
+                    addFav
                 </button>
 
                 <Link to={`/books/${book.id}`}>

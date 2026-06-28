@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-
+import api from "../services/api";
 function EditBook() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -20,16 +20,17 @@ function EditBook() {
     description: "",
   });
 
-  useEffect(() => {api.get(`/books/${id}`)
-      .then((res) => res.json())
-      .then((data) =>
-        setBook({
-          ...data,
-          Availability: data.Availability || "",
-        })
-      )
-      .catch((err) => console.log(err));
-  }, [id]);
+  useEffect(() => {
+  api
+    .get(`/books/${id}`)
+    .then((res) =>
+      setBook({
+        ...res.data,
+        Availability: res.data.Availability || "",
+      })
+    )
+    .catch((err) => console.log(err));
+}, [id]);
 
   function handleChange(e) {
     setBook({
